@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Identity Security Presales Hub — SailPoint &amp; CyberArk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#eef1f6; --bg2:#f4f6fb;
+    --panel:#ffffff; --panel2:#f5f7fb; --panelGlass:rgba(255,255,255,.85);
+    --ink:#16203a; --ink2:#2a3450; --muted:#5c657e; --faint:#8b94ac;
+    --line:#e5e9f1; --line2:#eef1f7;
+    --sp:#3a4fc4; --sp2:#5468d8; --ca:#0e8a86; --ca2:#159e98;
+    --amber:#a9772a; --green:#1f9d6b; --coral:#b6566a; --slate:#3c4660;
+    --shadow:0 12px 32px -16px rgba(28,40,80,.28);
+    --shadowSm:0 4px 14px -8px rgba(28,40,80,.24);
+    --r:13px;
+  }
+  [data-theme="dark"]{
+    --bg1:#0d1220; --bg2:#10162a;
+    --panel:#151c2e; --panel2:#111726; --panelGlass:rgba(21,28,46,.85);
+    --ink:#e8ecf5; --ink2:#c3cbdc; --muted:#929bb4; --faint:#69728c;
+    --line:#242d44; --line2:#1d2540;
+    --sp:#6f81ee; --sp2:#8a99f2; --ca:#22b3ab; --ca2:#3fc7be;
+    --amber:#cf9a4a; --green:#34c98a; --coral:#d77e90; --slate:#9aa3bd;
+    --shadow:0 18px 44px -20px rgba(0,0,0,.65); --shadowSm:0 8px 22px -14px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--ink);min-height:100vh;line-height:1.55;overflow-x:hidden;letter-spacing:-.005em;
+    background:linear-gradient(180deg,var(--bg1),var(--bg2))}
+  a{color:var(--sp);text-decoration:none;font-weight:600} a:hover{text-decoration:underline}
+  .app{display:grid;grid-template-columns:256px 1fr;min-height:100vh}
+  /* sidebar */
+  .side{position:sticky;top:0;height:100vh;padding:22px 14px;display:flex;flex-direction:column;gap:3px;
+    background:var(--panelGlass);backdrop-filter:blur(10px);border-right:1px solid var(--line);overflow-y:auto}
+  .brand{display:flex;align-items:center;gap:12px;padding:6px 10px 20px}
+  .logo{width:42px;height:42px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--sp),var(--ca))}
+  .brand b{font-size:14.5px;display:block;font-weight:700} .brand span{font-size:11px;color:var(--muted)}
+  .nav button{width:100%;text-align:left;border:0;cursor:pointer;background:transparent;color:var(--muted);
+    font-family:inherit;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:10px;display:flex;align-items:center;gap:11px;transition:.15s}
+  .nav button .ico{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--panel2);color:var(--muted);transition:.15s}
+  .nav button .ico svg{width:16px;height:16px;stroke-width:2;fill:none;stroke:currentColor}
+  .nav button:hover{background:var(--panel2);color:var(--ink)}
+  .nav button.active{color:var(--ink);background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+  .nav button.active .ico{background:var(--sp);color:#fff}
+  .navlabel{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--faint);padding:14px 12px 6px}
+  .side .spacer{flex:1}
+  .sideCard{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;margin:6px 6px 4px}
+  .sideCard .mini{font-size:11px;color:var(--muted);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .themeBtn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-family:inherit;
+    padding:10px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;margin:8px 6px 0;width:calc(100% - 12px);transition:.15s}
+  .themeBtn:hover{border-color:var(--sp)}
+  /* main */
+  .main{padding:34px 46px 80px;max-width:1180px;width:100%}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:26px;
+    padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .hi{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+  h1{font-size:25px;margin:5px 0 0;letter-spacing:-.02em;font-weight:800}
+  .sub{color:var(--muted);font-size:13.5px;margin:5px 0 0}
+  .tools{display:flex;gap:9px}
+  .btn{border:1px solid var(--line);background:var(--panel);color:var(--ink2);font-family:inherit;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--sp);color:var(--ink)} .btn.sm{padding:7px 12px;font-size:12.5px}
+  .btn.primary{background:var(--sp);color:#fff;border-color:var(--sp)} .btn.primary:hover{background:var(--sp2);color:#fff}
+  .btn.ghost{background:transparent;border-color:transparent}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .view{animation:fade .3s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .grid{display:grid;gap:18px} .cards{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadowSm);transition:.18s}
+  .card.hover:hover{box-shadow:var(--shadow);border-color:var(--line)}
+  .card h3{margin:0 0 16px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:flex;align-items:center;gap:9px}
+  .ringWrap{display:flex;align-items:center;gap:18px}
+  .ring{position:relative;width:100px;height:100px;flex:none} .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px}
+  .legend b{font-size:24px;font-weight:800;display:block;line-height:1.1;color:var(--ink)} .legend small{color:var(--muted);font-size:12.5px;font-weight:500}
+  .bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+  .bar>i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.3,.8,.3,1)}
+  .dotv{width:9px;height:9px;border-radius:3px;display:inline-block;flex:none}
+  .dotv.sp{background:var(--sp)} .dotv.ca{background:var(--ca)} .dotv.am{background:var(--amber)}
+  .pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--ink2);text-transform:none;letter-spacing:0}
+  .tag{font-size:9.5px;font-weight:700;padding:4px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.5px}
+  .tag.foundation{background:rgba(169,119,42,.13);color:var(--amber)} .tag.product{background:rgba(58,79,196,.11);color:var(--sp)}
+  .tag.cert{background:rgba(31,157,107,.13);color:var(--green)} .tag.presales{background:rgba(14,138,134,.13);color:var(--ca)}
+  .tag.skill{background:rgba(60,70,96,.12);color:var(--slate)}
+  /* level header — restrained */
+  .levelHead{display:flex;align-items:center;gap:16px;margin:26px 0 14px;padding:16px 20px;border-radius:13px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadowSm);position:relative;overflow:hidden}
+  .levelHead:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+  .levelHead.l1:before{background:var(--amber)} .levelHead.l2:before{background:var(--sp)} .levelHead.l3:before{background:var(--ca)}
+  .levelHead .num{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;font-size:18px;font-weight:800;flex:none;color:#fff}
+  .levelHead.l1 .num{background:var(--amber)} .levelHead.l2 .num{background:var(--sp)} .levelHead.l3 .num{background:var(--ca)}
+  .levelHead h2{margin:0;font-size:16px;font-weight:700} .levelHead p{margin:3px 0 0;font-size:12.5px;color:var(--muted);font-weight:500;max-width:580px}
+  .levelHead .lprog{margin-left:auto;text-align:right;font-weight:700;font-size:13px;color:var(--ink2)}
+  .levelHead .lbar{width:130px;height:7px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:6px;box-shadow:inset 0 0 0 1px var(--line)}
+  .levelHead .lbar>i{display:block;height:100%;border-radius:99px;transition:width .6s}
+  .levelHead.l1 .lbar>i{background:var(--amber)} .levelHead.l2 .lbar>i{background:var(--sp)} .levelHead.l3 .lbar>i{background:var(--ca)}
+  .module{border:1px solid var(--line);border-radius:12px;margin-bottom:11px;overflow:hidden;background:var(--panel);box-shadow:var(--shadowSm);transition:.15s}
+  .module.complete{border-color:rgba(31,157,107,.4)}
+  .module>header{display:flex;align-items:center;gap:13px;padding:15px 18px;cursor:pointer;user-select:none;transition:.12s}
+  .module>header:hover{background:var(--panel2)}
+  .module h4{margin:0;font-size:14.5px;flex:1;font-weight:600}
+  .mProg{display:flex;align-items:center;gap:9px} .mDots{display:flex;gap:3px}
+  .mDots i{width:6px;height:6px;border-radius:99px;background:var(--line)} .mDots i.on{background:var(--sp)}
+  .meta{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+  .chev{transition:.2s;color:var(--faint)} .module.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:4px 18px 14px;border-top:1px solid var(--line2)} .module.open .body{display:block;animation:fade .25s}
+  .item{display:flex;align-items:flex-start;gap:13px;padding:13px 4px;border-bottom:1px solid var(--line2)} .item:last-of-type{border-bottom:0}
+  .item label{font-size:14px;cursor:pointer;flex:1;font-weight:600}
+  .item .desc{color:var(--muted);font-size:13px;margin-top:3px;font-weight:500;line-height:1.5}
+  .srcRow{margin-top:8px;display:flex;flex-wrap:wrap;gap:7px}
+  .src{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);color:var(--sp);display:inline-flex;align-items:center;gap:5px;transition:.13s}
+  .src:hover{border-color:var(--sp);text-decoration:none} .src.ca{color:var(--ca)} .src.ext{color:var(--slate)}
+  .check{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;margin-top:1px;cursor:pointer;display:grid;place-items:center;transition:.15s;background:var(--panel2)}
+  .check:hover{border-color:var(--green)} .check.done{background:var(--green);border-color:var(--green)}
+  .check svg{opacity:0;transition:.15s} .check.done svg{opacity:1}
+  .item.done label{color:var(--faint)} .item.done label>span.t{text-decoration:line-through;text-decoration-color:var(--line)}
+  .block{margin-bottom:20px} .block h3{font-size:13px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:flex;align-items:center;gap:9px;font-weight:700}
+  .qa{border-left:3px solid var(--sp);padding:8px 0 8px 15px;margin:12px 0}
+  .qa.ca{border-color:var(--ca)} .qa b{display:block;font-size:13.5px;font-weight:600} .qa p{margin:4px 0 0;color:var(--muted);font-size:13px;font-weight:500}
+  ul.clean{margin:8px 0;padding-left:20px} ul.clean li{margin:8px 0;font-size:13.5px;font-weight:500}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .cards .card{display:flex;flex-direction:column}
+  .cards .card .ctaRow{margin-top:auto}
+  .levelRow{display:flex;gap:14px;margin-top:18px}
+  .levelRow .lv{flex:1}
+  .levelRow .lvtop{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+  .levelRow .lvlbl{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.3px}
+  .levelRow .lvpct{font-size:11.5px;font-weight:700;color:var(--ink2)}
+  .statusRow{margin-top:16px;padding-top:15px;border-top:1px solid var(--line2);font-size:13px;color:var(--muted);font-weight:500}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+  th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.5px} tr:last-child td{border-bottom:0}
+  .gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px}
+  .term{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadowSm);transition:.15s}
+  .term:hover{border-color:var(--sp)}
+  .term b{font-size:13.5px;font-weight:700} .term .v{font-size:10px;font-weight:700;margin-left:7px;padding:2px 7px;border-radius:5px}
+  .term p{margin:7px 0 0;font-size:13px;color:var(--muted);font-weight:500}
+  .search{position:relative;max-width:440px}
+  .search input{width:100%;padding:11px 14px 11px 38px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-family:inherit;font-size:14px;box-shadow:var(--shadowSm)}
+  .search input:focus{outline:none;border-color:var(--sp)} .search .si{position:absolute;left:13px;top:11px;color:var(--muted);width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+  .note{width:100%;min-height:54px;resize:vertical;margin-top:10px;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:13px}
+  .note:focus{outline:none;border-color:var(--ca)}
+  .hide{display:none!important} .hint{font-size:12.5px;color:var(--muted);font-weight:500}
+  .ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .next{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-bottom:9px}
+  .next .dot{width:30px;height:30px;border-radius:8px;flex:none;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700}
+  .footer{margin-top:36px;color:var(--faint);font-size:12px;text-align:center;font-weight:500}
+  /* tabs */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);font-family:inherit;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px;cursor:pointer;transition:.13s}
+  .tab:hover{color:var(--ink);border-color:var(--sp)} .tab.on{background:var(--sp);color:#fff;border-color:var(--sp)}
+  /* quiz */
+  .quizQ{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:13px;box-shadow:var(--shadowSm)}
+  .quizQ .qn{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .quizQ h4{margin:7px 0 15px;font-size:15.5px;font-weight:600}
+  .opt{display:flex;align-items:center;gap:11px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;font-size:14px;font-weight:500;transition:.13s}
+  .opt:hover{border-color:var(--sp);background:var(--panel2)}
+  .opt .ix{width:24px;height:24px;border-radius:7px;background:var(--panel2);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none;transition:.13s}
+  .opt.sel{border-color:var(--sp)} .opt.sel .ix{background:var(--sp);color:#fff}
+  .opt.correct{border-color:var(--green);background:rgba(31,157,107,.08)} .opt.correct .ix{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--coral);background:rgba(182,86,106,.08)} .opt.wrong .ix{background:var(--coral);color:#fff}
+  .opt.lock{pointer-events:none}
+  .expl{margin-top:9px;font-size:13px;color:var(--muted);font-weight:500;padding:11px 14px;background:var(--panel2);border-radius:9px;border-left:3px solid var(--green)}
+  .scoreCard{text-align:center;padding:32px} .scoreBig{font-size:46px;font-weight:800;color:var(--sp)}
+  /* flashcards */
+  .fcWrap{max-width:560px;margin:0 auto}
+  .flash{height:250px;perspective:1400px;cursor:pointer;margin-bottom:16px}
+  .flashInner{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+  .flash.flip .flashInner{transform:rotateY(180deg)}
+  .ff{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .ff.front{background:var(--panel)}
+  .ff.back{background:var(--slate);color:#fff;transform:rotateY(180deg);border-color:transparent}
+  [data-theme="dark"] .ff.back{background:#283250}
+  .ff .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;opacity:.65;margin-bottom:12px}
+  .ff .term2{font-size:24px;font-weight:800} .ff .def{font-size:15px;font-weight:500;line-height:1.55}
+  .fcNav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  @media(max-width:880px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.two{grid-template-columns:1fr}.main{padding:24px}.levelHead .lprog{display:none}}
+  #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(50px);opacity:0;background:var(--ink);color:var(--bg2);padding:12px 20px;border-radius:10px;box-shadow:var(--shadow);font-size:13px;font-weight:600;transition:.3s cubic-bezier(.3,.8,.3,1);z-index:60;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .modal{position:fixed;inset:0;background:rgba(16,22,40,.55);backdrop-filter:blur(5px);display:grid;place-items:center;z-index:80;animation:fade .25s}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:34px;max-width:420px;width:90%;box-shadow:var(--shadow)}
+  .modal .ic{width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,var(--sp),var(--ca));display:grid;place-items:center;color:#fff;font-weight:800;margin-bottom:16px}
+  .modal h2{margin:0 0 6px;font-size:20px;font-weight:700} .modal p{color:var(--muted);font-size:13.5px;margin:0 0 18px}
+  .modal input{width:100%;padding:12px 15px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font:inherit;font-size:15px;margin-bottom:14px}
+  .modal input:focus{outline:none;border-color:var(--sp)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">IS</div><div><b>Presales Hub</b><span>Identity Security enablement</span></div></div>
+    <nav class="nav" id="nav">
+      <button data-view="dashboard" class="active"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span> Dashboard</button>
+      <div class="navlabel">Learn · by level</div>
+      <button data-view="sailpoint"><span class="ico"><svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="2" x2="12" y2="22"/></svg></span> SailPoint Path</button>
+      <button data-view="cyberark"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v5c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-3z"/></svg></span> CyberArk Path</button>
+      <div class="navlabel">Practice</div>
+      <button data-view="test"><span class="ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M21 12a9 9 0 1 1-6.2-8.5"/></svg></span> Test Yourself</button>
+      <button data-view="playbook"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span> Presales Playbook</button>
+      <button data-view="glossary"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><line x1="8" y1="7" x2="14" y2="7"/></svg></span> Glossary</button>
+      <button data-view="resources"><span class="ico"><svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></span> Resources</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="sideCard"><div class="mini">Overall readiness</div>
+      <div class="bar"><i id="sideBar" style="width:0%;background:linear-gradient(90deg,var(--sp),var(--ca))"></i></div>
+      <div class="hint" id="sideTxt" style="margin-top:9px">Not started.</div></div>
+    <button class="themeBtn" id="themeBtn">Switch to dark mode</button>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div><div class="hi" id="vKicker">Dashboard</div><h1 id="vTitle">Welcome back</h1>
+        <p class="sub" id="vSub">A structured path to leading SailPoint &amp; CyberArk opportunities.</p></div>
+      <div class="tools"><button class="btn sm" id="exportBtn">Export</button><button class="btn sm" id="resetBtn">Reset</button></div>
+    </div>
+    <section id="dashboard" class="view"></section>
+    <section id="sailpoint" class="view hide"></section>
+    <section id="cyberark" class="view hide"></section>
+    <section id="test" class="view hide"></section>
+    <section id="playbook" class="view hide"></section>
+    <section id="glossary" class="view hide"></section>
+    <section id="resources" class="view hide"></section>
+    <div class="footer">Internal enablement reference · Vendor programs reflect mid‑2026 — confirm current details on the official portals (see Resources).</div>
+  </main>
+</div>
+<div id="toast"></div>
+<script>
+/* ============================================================ LEVEL METADATA ============================================================ */
+const LEVELS={
+  sailpoint:{
+    1:{title:'Level 1 — Presales Foundation',desc:'Understand the identity problem, the SailPoint narrative, the portfolio and the buyer. Complete the sales-aligned accreditation.'},
+    2:{title:'Level 2 — Technical Presales (SE)',desc:'Work hands-on with Identity Security Cloud and IdentityIQ. Develop demo and discovery skills. Target the Administrator path.'},
+    3:{title:'Level 3 — Solution Architect',desc:'Architecture, integrations, the extended portfolio and competitive solutioning for leading complex engagements.'},
+  },
+  cyberark:{
+    1:{title:'Level 1 — Presales Foundation',desc:'Understand privileged access, the threat narrative, the CyberArk platform and the buyer. Begin the Trustee track.'},
+    2:{title:'Level 2 — Technical Presales (SE)',desc:'Core PAM architecture (Self-Hosted and Privilege Cloud), demos and labs. Target the partner CPE and Defender/Sentry knowledge.'},
+    3:{title:'Level 3 — Solution Architect',desc:'The full platform (EPM, Secrets, Workforce Identity, Machine Identity), integrations and competitive solutioning.'},
+  }
+};
+const S=(t,u)=>({t,u}); const SC=(t,u)=>({t,u,k:'ca'}); const SX=(t,u)=>({t,u,k:'ext'});
+
+const DATA={
+ sailpoint:{color:'var(--sp)',modules:[
+  {id:'sp1a',level:1,title:'Identity Security & IGA foundations',tag:'foundation',meta:'Core concepts',items:[
+    {id:'sp1a1',t:'What Identity Governance & Administration (IGA) solves',d:'"Who has access to what — and should they?" Joiner-Mover-Leaver lifecycle, least privilege, separation of duties, audit and compliance.',src:[S('Identity library','https://www.sailpoint.com/identity-library'),S('What is IGA','https://www.sailpoint.com/identity-library/what-is-identity-governance')]},
+    {id:'sp1a2',t:'Why identity is the security perimeter',d:'Frame the macro driver every deal rests on: identities (human and machine) are the primary attack surface.',src:[S('Identity security overview','https://www.sailpoint.com/identity-library/identity-security')]},
+    {id:'sp1a3',t:'Create an Identity University account and take a 101',d:'Free on-demand foundation course; your home base for all SailPoint learning.',src:[S('Identity University','https://university.sailpoint.com/'),S('Course catalog','https://university.sailpoint.com/page/all-courses')]},
+  ]},
+  {id:'sp1b',level:1,title:'The SailPoint value story & portfolio map',tag:'foundation',meta:'Pitch-ready',items:[
+    {id:'sp1b1',t:'Map the portfolio',d:'Identity Security Cloud (SaaS, formerly IdentityNow) vs IdentityIQ (on-prem). Know which buyer each fits.',src:[S('Products','https://www.sailpoint.com/products')]},
+    {id:'sp1b2',t:'Speak in business outcomes',d:'Reduce risk, pass audits faster, cut helpdesk cost, accelerate onboarding, enable Zero Trust — lead with outcomes, not features.',src:[S('Customer stories','https://www.sailpoint.com/customers'),S('Solutions','https://www.sailpoint.com/solutions')]},
+    {id:'sp1b3',t:'Know the analyst position (Gartner / KuppingerCole)',d:'SailPoint is consistently positioned as a Leader in IGA — a credibility anchor in early conversations.',src:[SX('Gartner Peer Insights (IGA)','https://www.gartner.com/reviews/market/identity-governance-administration'),SX('KuppingerCole','https://www.kuppingercole.com/')]},
+  ]},
+  {id:'sp1c',level:1,title:'Certification: Partner Sales Accreditation',tag:'cert',meta:'Begin here',items:[
+    {id:'sp1c1',t:'Complete the Partner Sales Accreditation',d:'Interactive lessons connecting capabilities to outcomes; earns a digital badge. The fastest presales-aligned credential.',src:[S('Partner Sales Accreditation','https://university.sailpoint.com/path/sailpoint-partner-sales-accreditation'),S('Partner training','https://university.sailpoint.com/page/sailpoint-accredited-partner-training')]},
+    {id:'sp1c2',t:'Browse the Compass community',d:'Peer Q&A, certification discussions and real-world how-tos — useful for absorbing the language.',src:[S('Compass community','https://community.sailpoint.com/'),S('Certifications board','https://community.sailpoint.com/t5/SailPoint-Certifications/ct-p/product-certification-program')]},
+  ]},
+  {id:'sp2a',level:2,title:'Identity Security Cloud (ISC) deep dive',tag:'product',meta:'The flagship',items:[
+    {id:'sp2a1',t:'Tour the core capabilities',d:'Access Modeling (AI), Access Requests, Certifications, Provisioning, Password Management, Separation of Duties.',src:[S('Identity Security Cloud','https://www.sailpoint.com/products/identity-security-cloud'),S('Documentation','https://documentation.sailpoint.com/')]},
+    {id:'sp2a2',t:'Learn the suites (Standard / Business / Business Plus)',d:'Know what each tier unlocks (Access Insights, AI recommendations, Cloud Governance, Non-Employee Risk) — this drives expansion.',src:[S('ISC product','https://www.sailpoint.com/products/identity-security-cloud')]},
+    {id:'sp2a3',t:'AI & ML differentiators',d:'Access Modeling, Recommendations, Access Insights — the "why SailPoint vs basic IGA" position.',src:[S('AI-driven identity','https://www.sailpoint.com/products/identity-security-cloud'),S('SailPoint (YouTube)','https://www.youtube.com/@SailPoint')]},
+    {id:'sp2a4',t:'Connectivity & SaaS connectors',d:'How ISC onboards applications (sources, schemas, aggregation). The connector story de-risks deals.',src:[S('Connectivity docs','https://documentation.sailpoint.com/connectors/docs/'),S('Developer community','https://developer.sailpoint.com/')]},
+  ]},
+  {id:'sp2b',level:2,title:'IdentityIQ essentials & the migration story',tag:'product',meta:'On-prem incumbent',items:[
+    {id:'sp2b1',t:'IIQ core concepts',d:'Identity Cube, Applications, Aggregation, Roles, Policies, Certifications, Lifecycle Manager, Compliance Manager.',src:[S('IdentityIQ','https://www.sailpoint.com/products/identityiq'),S('IIQ training path','https://www.sailpoint.com/university/training-paths/identityiq')]},
+    {id:'sp2b2',t:'When IIQ vs ISC',d:'IIQ = on-prem/self-managed, deep customization, data-residency-sensitive enterprises. Many IIQ→ISC migrations are in progress.',src:[S('Products','https://www.sailpoint.com/products')]},
+    {id:'sp2b3',t:'IIQ → ISC modernization talk track',d:'Position SaaS benefits (no infrastructure, faster value, AI) while respecting the existing IIQ investment.',src:[S('ISC','https://www.sailpoint.com/products/identity-security-cloud')]},
+  ]},
+  {id:'sp2c',level:2,title:'Demo & discovery skills + Administrator path',tag:'skill',meta:'Get hands-on',items:[
+    {id:'sp2c1',t:'Build a 10-minute ISC demo flow',d:'Access request → approval → provisioning → certification. Rehearse the narration until it is smooth.',src:[S('Identity University','https://university.sailpoint.com/'),S('SailPoint demos (YouTube)','https://www.youtube.com/@SailPoint')]},
+    {id:'sp2c2',t:'Take the Identity Security Administrator (ISC) path',d:'Foundation to support the business needs and operations of ISC — builds real credibility.',src:[S('Administrator path','https://www.sailpoint.com/university/training-paths/identity-security-administrator')]},
+    {id:'sp2c3',t:'Practice the six SailPoint discovery questions',d:'Rehearse aloud — see the Presales Playbook.',src:[S('Open Playbook','#playbook')]},
+    {id:'sp2c4',t:'Self-assess on Level 1–2 knowledge',d:'Run the SailPoint quiz to confirm retention.',src:[S('Open Test Yourself','#test')]},
+  ]},
+  {id:'sp3a',level:3,title:'Architecture, integrations & extensibility',tag:'product',meta:'Architect depth',items:[
+    {id:'sp3a1',t:'Platform architecture & APIs',d:'Tenant model, identity profiles, transforms, workflows, REST APIs and event triggers — enough to address integration-minded buyers.',src:[S('Developer community','https://developer.sailpoint.com/'),S('API docs','https://developer.sailpoint.com/docs/api/')]},
+    {id:'sp3a2',t:'Connector strategy for complex estates',d:'Standard vs custom connectors, VA clusters, source aggregation patterns — de-risk large rollouts.',src:[S('Connectors','https://documentation.sailpoint.com/connectors/docs/')]},
+  ]},
+  {id:'sp3b',level:3,title:'Extended portfolio (expansion surface)',tag:'product',meta:'Cross-sell',items:[
+    {id:'sp3b1',t:'Non-Employee Risk Management',d:'Govern contractors, vendors, bots and partners — identities that do not originate in HR.',src:[S('Non-Employee Risk','https://www.sailpoint.com/products/non-employee-risk-management')]},
+    {id:'sp3b2',t:'Cloud Infrastructure Entitlement Management (CIEM)',d:'Right-size entitlements across AWS, Azure and GCP.',src:[S('Products','https://www.sailpoint.com/products')]},
+    {id:'sp3b3',t:'Machine Identity Security & Data Access Security',d:'Govern non-human identities and unstructured data access — fast-emerging buyer priorities.',src:[S('Products','https://www.sailpoint.com/products')]},
+  ]},
+  {id:'sp3c',level:3,title:'Competitive solutioning + Engineer certification',tag:'cert',meta:'Lead the deal',items:[
+    {id:'sp3c1',t:'Master three competitive positions (Saviynt / Okta IGA / Entra)',d:'AI maturity, breadth of governance, time-to-value — see the Playbook for exact positioning.',src:[S('Open Playbook','#playbook')]},
+    {id:'sp3c2',t:'Pursue the Identity Security Engineer path',d:'Implementation and extension of the core platform — strong technical authority on calls.',src:[S('Engineer path','https://www.sailpoint.com/university/training-paths/identity-security-engineer'),S('IIQ Engineer path','https://www.sailpoint.com/university/training-paths/identity-security-engineer-identityiq')]},
+    {id:'sp3c3',t:'Review the official certification program',d:'Understand the full credential ladder to advise customers and your own team.',src:[S('Certifications & credentials','https://university.sailpoint.com/page/professional-certifications-and-knowledge-credentials')]},
+  ]},
+ ]},
+ cyberark:{color:'var(--ca)',modules:[
+  {id:'ca1a',level:1,title:'Privileged Access (PAM) foundations',tag:'foundation',meta:'Core concepts',items:[
+    {id:'ca1a1',t:'What PAM solves',d:'Privileged accounts (admin, root, service, secrets) are the keys to the kingdom. Vault, rotate, isolate, monitor.',src:[SC('What is PAM','https://www.cyberark.com/what-is/privileged-access-management/'),SC('Identity Security glossary','https://www.cyberark.com/what-is/')]},
+    {id:'ca1a2',t:'The threat narrative',d:'Most breaches involve compromised credentials or privilege escalation — the urgency driver in every deal.',src:[SC('Threat landscape','https://www.cyberark.com/threat-landscape/'),SC('CyberArk blog','https://www.cyberark.com/resources/blog')]},
+    {id:'ca1a3',t:'Create a CyberArk University account and explore the catalog',d:'Your home base for CyberArk learning, labs and certification prep.',src:[SC('Training','https://www.cyberark.com/services-support/training/'),SC('Catalog','https://training.cyberark.com/catalog')]},
+  ]},
+  {id:'ca1b',level:1,title:'The CyberArk platform value story',tag:'foundation',meta:'Pitch-ready',items:[
+    {id:'ca1b1',t:'Identity Security platform overview',d:'Securing all identities (human and machine) with intelligent privilege controls, centered on Zero Trust and least privilege.',src:[SC('Products','https://www.cyberark.com/products/'),SC('Identity Security Platform','https://www.cyberark.com/products/identity-security-platform/')]},
+    {id:'ca1b2',t:'Business outcomes & compliance drivers',d:'Cyber-insurance and auditors increasingly require PAM/MFA — a powerful urgency and budget lever.',src:[SC('Solutions','https://www.cyberark.com/solutions/'),SC('Customer stories','https://www.cyberark.com/customers/')]},
+    {id:'ca1b3',t:'Analyst position (Gartner / KuppingerCole)',d:'CyberArk is the recognized PAM market leader — a strong credibility anchor.',src:[SX('Gartner Peer Insights (PAM)','https://www.gartner.com/reviews/market/privileged-access-management'),SX('KuppingerCole','https://www.kuppingercole.com/')]},
+  ]},
+  {id:'ca1c',level:1,title:'Certification: Trustee + sales context',tag:'cert',meta:'Begin here',items:[
+    {id:'ca1c1',t:'Begin the Trustee-level material',d:'Entry credential covering core concepts and value — your first proof point for presales.',src:[SC('Certification program','https://www.cyberark.com/services-support/certification/')]},
+    {id:'ca1c2',t:'Understand the partner sales motion (CSP context)',d:'Certified Sales Professional context helps you align with account executives on joint pursuits.',src:[SC('Partner Network','https://www.cyberark.com/partners/partner-network/')]},
+  ]},
+  {id:'ca2a',level:2,title:'Core PAM — Self-Hosted & Privilege Cloud',tag:'product',meta:'The core',items:[
+    {id:'ca2a1',t:'PAM Self-Hosted architecture',d:'Digital Vault, PVWA, Central Policy Manager (CPM), Privileged Session Manager (PSM), PSM for SSH.',src:[SC('Docs','https://docs.cyberark.com/'),SC('PAM Self-Hosted','https://www.cyberark.com/products/privileged-access-manager/')]},
+    {id:'ca2a2',t:'Privilege Cloud (SaaS PAM)',d:'CyberArk-managed PAM — faster deployment, lower operational burden. Lead here for cloud-first buyers.',src:[SC('Privilege Cloud','https://www.cyberark.com/products/privileged-access-manager/')]},
+    {id:'ca2a3',t:'Core capabilities',d:'Credential vaulting and rotation, session isolation and recording, just-in-time access, threat analytics.',src:[SC('PAM','https://www.cyberark.com/products/privileged-access-manager/'),SC('CyberArk (YouTube)','https://www.youtube.com/@CyberArk')]},
+    {id:'ca2a4',t:'Self-Hosted vs Privilege Cloud decision',d:'Data residency / customization → self-hosted; speed and lower TCO → SaaS. Be able to position both.',src:[SC('Products','https://www.cyberark.com/products/')]},
+  ]},
+  {id:'ca2b',level:2,title:'Demo & discovery skills + CPE',tag:'skill',meta:'Get hands-on',items:[
+    {id:'ca2b1',t:'Build a PAM demo narrative',d:'Vault a credential → isolated session → session recording → JIT access. Practice the story end-to-end.',src:[SC('Catalog','https://training.cyberark.com/catalog'),SC('CyberArk (YouTube)','https://www.youtube.com/@CyberArk')]},
+    {id:'ca2b2',t:'Target the Certified Pre-Sales Engineer (CPE)',d:'Partner module built to engage customers earlier and position the program with confidence — your primary certification.',src:[SC('Partner Network','https://www.cyberark.com/partners/partner-network/')]},
+    {id:'ca2b3',t:'Absorb Defender / Sentry operational knowledge',d:'Defender = day-to-day operations; Sentry = deploy/install/configure. Knowing both sharpens technical credibility.',src:[SC('Certification program','https://www.cyberark.com/services-support/certification/')]},
+    {id:'ca2b4',t:'Explore CyberArk Marketplace integrations',d:'Pre-built integrations demonstrate "it works with what you already have" — a frequent objection-handler.',src:[SC('Marketplace','https://www.cyberark.com/marketplace/')]},
+    {id:'ca2b5',t:'Self-assess on Level 1–2 knowledge',d:'Run the CyberArk quiz to confirm retention.',src:[SC('Open Test Yourself','#test')]},
+  ]},
+  {id:'ca3a',level:3,title:'The broader Identity Security platform',tag:'product',meta:'Cross-sell surface',items:[
+    {id:'ca3a1',t:'Endpoint Privilege Manager (EPM)',d:'Remove local admin rights, enforce least privilege on endpoints, block ransomware paths.',src:[SC('EPM','https://www.cyberark.com/products/endpoint-privilege-manager/')]},
+    {id:'ca3a2',t:'Secrets Management (Conjur / Secrets Hub)',d:'Secure secrets for applications, DevOps, CI/CD and cloud workloads — the machine-identity story.',src:[SC('Secrets Management','https://www.cyberark.com/products/secrets-management/')]},
+    {id:'ca3a3',t:'Workforce & Customer Identity (SSO/MFA)',d:'Adaptive MFA, SSO and lifecycle — competes with Okta/Entra in some deals.',src:[SC('Workforce Identity','https://www.cyberark.com/products/workforce-identity/')]},
+    {id:'ca3a4',t:'Secure Cloud Access & CIEM',d:'Zero-standing-privilege and just-in-time access to cloud consoles (AWS/Azure/GCP).',src:[SC('Products','https://www.cyberark.com/products/')]},
+    {id:'ca3a5',t:'Machine Identity Security (certificates / keys, Venafi)',d:'TLS and machine identity management at scale — a major post-acquisition growth area.',src:[SC('Machine Identity','https://www.cyberark.com/products/'),SX('Venafi','https://venafi.com/')]},
+  ]},
+  {id:'ca3b',level:3,title:'Competitive solutioning + advanced certifications',tag:'cert',meta:'Lead the deal',items:[
+    {id:'ca3b1',t:'Master positions vs Delinea / BeyondTrust / Microsoft',d:'Breadth of platform, threat analytics, machine identity, market leadership — see the Playbook.',src:[SC('Open Playbook','#playbook')]},
+    {id:'ca3b2',t:'Understand Guardian (highest credential)',d:'Combines organizational architecture with privileged access strategy across solutions — the expert tier.',src:[SC('Certification program','https://www.cyberark.com/services-support/certification/')]},
+    {id:'ca3b3',t:'Know the Certified Delivery Engineer (CDE) track',d:'Partner-only delivery certification if your firm also implements — strengthens "we can deploy" credibility.',src:[SC('Partner Network','https://www.cyberark.com/partners/partner-network/')]},
+    {id:'ca3b4',t:'Note: certification exams are in-person (as of Nov 2025)',d:'Plan testing logistics early; register through Pearson VUE.',src:[SX('Pearson VUE — CyberArk','https://www.pearsonvue.com/us/en/cyberark.html')]},
+  ]},
+ ]}
+};
+
+const QUIZ={
+ sailpoint:[
+  {q:'Identity Security Cloud (ISC) was previously known as…',o:['IdentityIQ','IdentityNow','IdentityAI','Compass'],a:1,e:'ISC is SailPoint\'s flagship SaaS platform, formerly branded IdentityNow.'},
+  {q:'Which SailPoint product is the on-premises / self-managed option?',o:['Identity Security Cloud','IdentityIQ','Non-Employee Risk','Access Insights'],a:1,e:'IdentityIQ (IIQ) is the on-prem product, common in regulated and highly customized enterprises.'},
+  {q:'IGA primarily answers which question?',o:['How fast is the network?','Who has access to what — and should they?','Is the firewall patched?','Where is data stored?'],a:1,e:'IGA governs access: the right people, with the right access, provable to auditors.'},
+  {q:'The fastest presales-aligned SailPoint credential is…',o:['Identity Security Engineer','Partner Sales Accreditation','IIQ Architect','Guardian'],a:1,e:'Partner Sales Accreditation connects capabilities to outcomes and earns a quick digital badge.'},
+  {q:'Which AI capability helps build and refine roles automatically?',o:['Access Modeling','Vaulting','Session Recording','PVWA'],a:0,e:'Access Modeling uses AI to discover and recommend roles — a key "vs basic IGA" differentiator.'},
+  {q:'A bank needs full data residency and heavy customization. Lead with…',o:['Identity Security Cloud','IdentityIQ','Privilege Cloud','EPM'],a:1,e:'IIQ\'s on-prem/self-managed model fits strict residency and deep customization needs.'},
+  {q:'Governing contractors, vendors and bots not in HR is handled by…',o:['Access Certification','Non-Employee Risk Management','Password Management','CIEM'],a:1,e:'Non-Employee Risk Management governs identities that do not originate in an HR system.'},
+  {q:'A periodic review where managers attest users still need access is called…',o:['Provisioning','Aggregation','Access Certification','Vaulting'],a:2,e:'Access certification (attestation/review) is core to compliance and audit readiness.'},
+ ],
+ cyberark:[
+  {q:'The CyberArk certification ladder, lowest → highest, is…',o:['Defender → Trustee → Sentry → Guardian','Trustee → Defender → Sentry → Guardian','Trustee → Sentry → Defender → Guardian','Sentry → Defender → Guardian → Trustee'],a:1,e:'Trustee (foundational) → Defender (operate) → Sentry (deploy/configure) → Guardian (highest/architect).'},
+  {q:'CyberArk\'s SaaS-delivered PAM offering is…',o:['PAM Self-Hosted','Privilege Cloud','Conjur','PVWA'],a:1,e:'Privilege Cloud is CyberArk-managed SaaS PAM — faster to deploy, lower operational burden.'},
+  {q:'Which component rotates and manages privileged passwords?',o:['PSM','CPM','PVWA','EPM'],a:1,e:'The Central Policy Manager (CPM) rotates and manages credentials per policy.'},
+  {q:'Which component isolates and records privileged sessions?',o:['CPM','PSM','Conjur','Vault'],a:1,e:'The Privileged Session Manager (PSM) isolates, monitors and records sessions.'},
+  {q:'To remove local admin rights and enforce least privilege on endpoints, use…',o:['EPM','Conjur','PVWA','Secrets Hub'],a:0,e:'Endpoint Privilege Manager (EPM) removes local admin and blocks ransomware paths.'},
+  {q:'Securing secrets for DevOps / CI-CD pipelines is handled by…',o:['EPM','Conjur / Secrets Manager','PSM','Workforce Identity'],a:1,e:'Conjur / Secrets Manager secures application and pipeline secrets — the machine-identity story.'},
+  {q:'The partner certification most aligned to a presales engineer is…',o:['CDE','CSP','CPE','Guardian'],a:2,e:'Certified Pre-Sales Engineer (CPE) is the partner module built for presales.'},
+  {q:'As of November 2025, CyberArk certification exams are administered…',o:['Online only','In person only','By phone','Auto-granted'],a:1,e:'Exams moved to in-person delivery — plan testing logistics early via Pearson VUE.'},
+  {q:'CyberArk\'s machine-identity (TLS/certificate) capability came largely from acquiring…',o:['Venafi','Idaptive','Conjur','Centrify'],a:0,e:'The Venafi acquisition expanded CyberArk\'s machine identity (certificate/key) management.'},
+ ]
+};
+
+const GLOSSARY=[
+  ['IGA','SP','Identity Governance & Administration — managing and certifying who has access to what, plus the joiner/mover/leaver lifecycle.'],
+  ['PAM','CA','Privileged Access Management — securing, vaulting, rotating and monitoring high-power accounts and secrets.'],
+  ['ISC','SP','Identity Security Cloud — SailPoint\'s flagship SaaS IGA platform (formerly IdentityNow).'],
+  ['IdentityIQ (IIQ)','SP','SailPoint\'s on-prem/self-managed IGA product, common in regulated/complex enterprises.'],
+  ['Identity Cube','SP','IIQ\'s unified representation of a single identity aggregated from all connected sources.'],
+  ['Access Certification','SP','Periodic review where managers/owners attest that users still need their access (access review/attestation).'],
+  ['Access Modeling','SP','AI capability that discovers and recommends roles from existing access patterns.'],
+  ['SoD','BOTH','Separation (Segregation) of Duties — policy preventing toxic combinations of access that enable fraud.'],
+  ['JML','SP','Joiner-Mover-Leaver — the identity lifecycle events that drive automated provisioning/deprovisioning.'],
+  ['Provisioning','BOTH','Automatically granting or revoking access in target systems based on roles, requests, or lifecycle events.'],
+  ['Vault','CA','Encrypted store (CyberArk Digital Vault) for privileged credentials and secrets.'],
+  ['CPM','CA','Central Policy Manager — rotates and manages privileged passwords/keys per policy.'],
+  ['PSM','CA','Privileged Session Manager — isolates, monitors and records privileged sessions.'],
+  ['PVWA','CA','Password Vault Web Access — the web interface to the CyberArk vault.'],
+  ['JIT','BOTH','Just-In-Time access — granting elevated access only for the moment it is needed, then removing it.'],
+  ['ZSP','CA','Zero Standing Privilege — no always-on admin rights; access is ephemeral/JIT.'],
+  ['EPM','CA','Endpoint Privilege Manager — least privilege and local-admin removal on endpoints.'],
+  ['Conjur','CA','CyberArk\'s secrets management solution for applications, DevOps and CI/CD pipelines.'],
+  ['CIEM','BOTH','Cloud Infrastructure Entitlement Management — right-sizing entitlements across cloud providers.'],
+  ['Machine Identity','BOTH','Non-human identities (services, bots, workloads, certificates/keys) that also require governance/security.'],
+  ['Least Privilege','BOTH','Granting the minimum access necessary to do a job — a core principle of both platforms.'],
+  ['Zero Trust','BOTH','"Never trust, always verify" — the identity-centric security model both vendors anchor to.'],
+  ['Non-Employee Risk','SP','Governing contractors, vendors, partners and bots not managed in an HR system.'],
+  ['Trustee / Defender / Sentry / Guardian','CA','CyberArk\'s certification ladder: foundational → operate → deploy/configure → highest/architect.'],
+];
+
+const PLAYBOOK={
+  discovery_sp:[
+    ['How do you handle access requests and approvals today — manual tickets or automated?','Surfaces pain around speed, audit trail, and helpdesk load.'],
+    ['When someone changes role or leaves, how fast is access updated?','Exposes orphaned-access and insider-risk gaps (JML).'],
+    ['How do you run access certifications, and how painful is audit season?','Compliance and rubber-stamping pain → governance value.'],
+    ['Do you have visibility into access across cloud, SaaS and on-prem in one place?','Breadth position for ISC.'],
+    ['Who governs contractors, service accounts and bots?','Opens Non-Employee Risk and machine identity.'],
+    ['Are you on IdentityIQ today, and is a SaaS move on the roadmap?','Qualifies the ISC migration motion.'],
+  ],
+  discovery_ca:[
+    ['Where do privileged/admin credentials live today — spreadsheets, a vault, hardcoded?','Classic PAM entry pain.'],
+    ['Can you record and audit what admins do in privileged sessions?','Session isolation/recording value.'],
+    ['How are service-account and application secrets managed in CI/CD?','Secrets Management (Conjur) position.'],
+    ['Do users have standing local-admin rights on endpoints?','EPM / ransomware-path conversation.'],
+    ['How do you grant just-in-time access to cloud consoles?','Secure Cloud Access / ZSP.'],
+    ['Has your cyber-insurer or auditor mandated MFA/PAM controls?','Urgency and budget lever.'],
+  ],
+  objections:[
+    ['"We already have Okta/Entra for identity."','Those are strong for SSO/MFA (authentication). SailPoint adds governance (who should have access, certifications, SoD); CyberArk adds privileged controls (vaulting, session isolation). Position as complementary layers, not replacements.'],
+    ['"This feels like a large, risky implementation."','Lead with SaaS (ISC / Privilege Cloud) for faster time-to-value, phased rollouts, and pre-built connectors. Anchor to a quick-win first use case.'],
+    ['"Why not build it ourselves with scripts?"','Brittle, unaudited and costly to maintain. Both platforms provide audit-ready governance, vendor-maintained connectors, AI recommendations, and compliance evidence out of the box.'],
+    ['"Budget is constrained this year."','Tie to risk reduction and mandates: most breaches involve credential/privilege misuse; insurers and auditors increasingly require PAM/MFA/governance. Frame as risk transfer, not just tooling.'],
+  ],
+  competitive_sp:[
+    ['Saviynt','SailPoint leads on AI/ML maturity (Access Modeling, Recommendations, Insights), breadth, and analyst positioning. Saviynt competes on a converged platform and price.'],
+    ['Okta Identity Governance','Okta IGA is newer and lighter — suitable if already all-in on Okta. SailPoint wins on depth, complex enterprises, and non-employee/machine breadth.'],
+    ['Microsoft Entra ID Governance','Strong if Microsoft-centric and "good enough" governance suffices. SailPoint differentiates on heterogeneous coverage and richer certification/SoD.'],
+  ],
+  competitive_ca:[
+    ['Delinea','CyberArk is the market leader with the broadest platform and threat analytics. Delinea competes on simplicity and price for the mid-market.'],
+    ['BeyondTrust','Strong in remote access and endpoint. CyberArk differentiates on vaulting depth, secrets, machine identity (Venafi), and enterprise scale.'],
+    ['Microsoft (Entra PIM)','PIM covers Azure-role elevation but is not full PAM. CyberArk wins on cross-platform vaulting, session isolation, and hybrid/on-prem coverage.'],
+  ],
+  plan:[
+    ['Weeks 1–2','Level 1 for both vendors. Complete SailPoint Partner Sales Accreditation; begin CyberArk Trustee material.'],
+    ['Weeks 3–4','Level 2: deep-dive ISC and CyberArk PAM core. Build one demo narrative per vendor; pass both quizzes.'],
+    ['Weeks 5–6','Level 2 certifications: SailPoint Administrator path and CyberArk CPE. Practice discovery on internal mock calls.'],
+    ['Ongoing','Level 3: extended portfolio, integrations and competitive. Shadow a live call, then co-lead one.'],
+  ]
+};
+
+/* ============================================================ STATE ============================================================ */
+const KEY='presalesHub.v3';
+let state=load();
+function load(){try{return Object.assign({done:{},notes:{},theme:'light',name:'',quizBest:{}},JSON.parse(localStorage.getItem(KEY)))}catch(e){return{done:{},notes:{},theme:'light',name:'',quizBest:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+document.documentElement.setAttribute('data-theme',state.theme||'light');
+const allItemIds=v=>DATA[v].modules.flatMap(m=>m.items.map(i=>i.id));
+const pct=v=>{const ids=allItemIds(v);const d=ids.filter(i=>state.done[i]).length;return ids.length?Math.round(d/ids.length*100):0};
+const counts=v=>{const ids=allItemIds(v);return{d:ids.filter(i=>state.done[i]).length,t:ids.length}};
+const levelItems=(v,l)=>DATA[v].modules.filter(m=>m.level===l).flatMap(m=>m.items.map(i=>i.id));
+const levelPct=(v,l)=>{const ids=levelItems(v,l);const d=ids.filter(i=>state.done[i]).length;return ids.length?Math.round(d/ids.length*100):0};
+const overallPct=()=>Math.round((pct('sailpoint')+pct('cyberark'))/2);
+
+function ring(p,grad){const r=43,c=2*Math.PI*r,off=c*(1-p/100);
+  return `<div class="ring"><svg width="100" height="100"><defs><linearGradient id="g${grad.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grad.a}"/><stop offset="1" stop-color="${grad.b}"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="${r}" stroke="var(--panel2)" stroke-width="9" fill="none"/>
+    <circle cx="50" cy="50" r="${r}" stroke="url(#g${grad.id})" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" style="transition:stroke-dashoffset .8s cubic-bezier(.3,.8,.3,1)"/>
+  </svg><div class="pct">${p}%</div></div>`;}
+const GSP={id:'sp',a:'#3a4fc4',b:'#5468d8'},GCA={id:'ca',a:'#0e8a86',b:'#159e98'},GSLATE={id:'sl',a:'#3c4660',b:'#586079'};
+
+/* ============================================================ DASHBOARD ============================================================ */
+function greet(){const h=new Date().getHours();const part=h<12?'Good morning':h<18?'Good afternoon':'Good evening';return state.name?`${part}, ${state.name}`:`${part}`;}
+function statusLine(p){return p===0?'Not started — begin with Level 1.':p<34?'Underway — building foundation.':p<67?'Solid progress across the tracks.':p<100?'Nearly complete — finish the remaining items.':'Complete — fully ramped.'}
+
+function renderDashboard(){
+  const sp=pct('sailpoint'),ca=pct('cyberark'),ov=overallPct();
+  const spC=counts('sailpoint'),caC=counts('cyberark');
+  const next=nextSteps();
+  const lvlRow=(v,color)=>`<div class="levelRow">${[1,2,3].map(l=>`<div class="lv"><div class="lvtop"><span class="lvlbl">Level ${l}</span><span class="lvpct">${levelPct(v,l)}%</span></div><div class="bar" style="height:6px"><i style="width:${levelPct(v,l)}%;background:${color}"></i></div></div>`).join('')}</div>`;
+  document.getElementById('dashboard').innerHTML=`
+    <div class="grid cards" style="margin-bottom:18px">
+      <div class="card hover"><h3><span class="dotv sp"></span> SailPoint</h3>
+        <div class="ringWrap">${ring(sp,GSP)}<div class="legend"><b>${spC.d}/${spC.t}</b><small>items complete</small></div></div>
+        ${lvlRow('sailpoint','var(--sp)')}
+        <div class="ctaRow"><button class="btn sm primary" onclick="go('sailpoint')">Continue</button></div></div>
+      <div class="card hover"><h3><span class="dotv ca"></span> CyberArk</h3>
+        <div class="ringWrap">${ring(ca,GCA)}<div class="legend"><b>${caC.d}/${caC.t}</b><small>items complete</small></div></div>
+        ${lvlRow('cyberark','var(--ca)')}
+        <div class="ctaRow"><button class="btn sm primary" onclick="go('cyberark')">Continue</button></div></div>
+      <div class="card hover"><h3>Overall readiness</h3>
+        <div class="ringWrap">${ring(ov,GSLATE)}<div class="legend"><b>${ov}%</b><small>blended progress</small></div></div>
+        <div class="statusRow">${statusLine(ov)}</div>
+        <div class="ctaRow"><button class="btn sm" onclick="go('test')">Test yourself</button></div></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3>Continue where you left off</h3>
+        ${next.length?next.map(n=>`<div class="next"><span class="dot" style="background:${n.color}">${n.ab}</span>
+          <div style="flex:1"><b style="font-size:13.5px;font-weight:600">${n.t}</b><div class="hint">${n.path}</div></div>
+          <button class="btn sm" onclick="go('${n.view}')">Open</button></div>`).join('')
+          :'<div class="hint" style="font-size:14px">All items complete. You are ready to lead the conversation.</div>'}</div>
+      <div class="card"><h3>Six-week ramp plan</h3>
+        <table><tbody>${PLAYBOOK.plan.map(p=>`<tr><td style="white-space:nowrap;color:var(--ink2);font-weight:700">${p[0]}</td><td>${p[1]}</td></tr>`).join('')}</tbody></table>
+        <div class="ctaRow"><button class="btn sm" onclick="go('playbook')">Open the playbook</button></div></div>
+    </div>`;
+}
+function nextSteps(){
+  const meta={sailpoint:{color:'var(--sp)',ab:'SP'},cyberark:{color:'var(--ca)',ab:'CA'}};
+  const out=[];
+  for(const v of['sailpoint','cyberark']){for(const m of DATA[v].modules){const it=m.items.find(i=>!state.done[i.id]);if(it){out.push({t:it.t,path:'Level '+m.level+' · '+m.title,view:v,...meta[v]});break;}}}
+  return out;
+}
+
+/* ============================================================ PATH ============================================================ */
+let pathFilter={sailpoint:0,cyberark:0};
+function renderPath(v){
+  const d=DATA[v],p=pct(v),c=counts(v);
+  const grad=v==='sailpoint'?GSP:GCA, color=v==='sailpoint'?'var(--sp)':'var(--ca)';
+  let html=`<div class="card" style="margin-bottom:18px"><div class="ringWrap">${ring(p,grad)}
+      <div class="legend" style="flex:1"><b>${c.d} of ${c.t} items complete</b><small>${statusLine(p)}</small>
+        <div class="bar" style="margin-top:11px"><i style="width:${p}%;background:${color}"></i></div></div></div></div>`;
+  const f=pathFilter[v];
+  html+=`<div class="tabs">
+    <button class="tab ${f===0?'on':''}" onclick="setFilter('${v}',0)">All levels</button>
+    ${[1,2,3].map(l=>`<button class="tab ${f===l?'on':''}" onclick="setFilter('${v}',${l})">Level ${l} · ${levelPct(v,l)}%</button>`).join('')}</div>`;
+  for(const l of [1,2,3]){
+    if(f!==0&&f!==l)continue;
+    const meta=LEVELS[v][l], lp=levelPct(v,l);
+    html+=`<div class="levelHead l${l}"><div class="num">${l}</div>
+      <div><h2>${meta.title}</h2><p>${meta.desc}</p></div>
+      <div class="lprog">${lp}%<div class="lbar"><i style="width:${lp}%"></i></div></div></div>`;
+    html+=d.modules.filter(m=>m.level===l).map(m=>moduleHTML(m,v)).join('');
+  }
+  document.getElementById(v).innerHTML=html;
+}
+function moduleHTML(m,v){
+  const dn=m.items.filter(i=>state.done[i.id]).length, open=state['open_'+m.id]?'open':'', done=dn===m.items.length;
+  return `<div class="module ${open} ${done?'complete':''}" data-mod="${m.id}">
+    <header onclick="toggleMod('${m.id}')"><span class="tag ${m.tag}">${m.tag}</span><h4>${m.title}</h4>
+      <div class="mProg"><span class="mDots">${m.items.map((_,k)=>`<i class="${k<dn?'on':''}"></i>`).join('')}</span><span class="meta">${done?'Complete':dn+' / '+m.items.length}</span></div>
+      <span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 6 15 12 9 18"/></svg></span></header>
+    <div class="body">${m.items.map(i=>itemHTML(i,v)).join('')}
+      <textarea class="note" placeholder="Add your notes or talk-track one-liners for this module" onchange="setNote('${m.id}',this.value)">${(state.notes[m.id]||'').replace(/</g,'&lt;')}</textarea>
+    </div></div>`;
+}
+function itemHTML(i,v){
+  const dc=!!state.done[i.id];
+  const srcs=(i.src||[]).map(s=>{const anc=s.u.startsWith('#');const cls=s.k==='ca'?'src ca':s.k==='ext'?'src ext':'src';
+    return anc?`<a class="${cls}" href="javascript:void 0" onclick="go('${s.u.slice(1)}')">${s.t}</a>`
+      :`<a class="${cls}" href="${s.u}" target="_blank" rel="noopener">${s.t}</a>`;}).join('');
+  return `<div class="item ${dc?'done':''}" data-item="${i.id}">
+    <div class="check ${dc?'done':''}" onclick="toggle('${i.id}','${v}',event)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5L20 6" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <label onclick="toggle('${i.id}','${v}',event)"><span class="t">${i.t}</span><div class="desc">${i.d}</div>${srcs?`<div class="srcRow">${srcs}</div>`:''}</label></div>`;
+}
+function setFilter(v,l){pathFilter[v]=l;renderPath(v);}
+
+/* ============================================================ TEST ============================================================ */
+let testMode='quiz', quizVendor='sailpoint', quizAnswers={}, quizSubmitted=false, fcIndex=0, fcFlipped=false;
+function renderTest(){
+  document.getElementById('test').innerHTML=`<div class="tabs">
+    <button class="tab ${testMode==='quiz'?'on':''}" onclick="setTestMode('quiz')">Knowledge quiz</button>
+    <button class="tab ${testMode==='flash'?'on':''}" onclick="setTestMode('flash')">Flashcards</button>
+  </div><div id="testBody"></div>`;
+  testMode==='quiz'?renderQuiz():renderFlash();
+}
+function setTestMode(m){testMode=m;renderTest();}
+function renderQuiz(){
+  const qs=QUIZ[quizVendor], body=document.getElementById('testBody'); const best=state.quizBest[quizVendor];
+  let html=`<div class="tabs">
+    <button class="tab ${quizVendor==='sailpoint'?'on':''}" onclick="setQuizVendor('sailpoint')">SailPoint</button>
+    <button class="tab ${quizVendor==='cyberark'?'on':''}" onclick="setQuizVendor('cyberark')">CyberArk</button>
+    ${best!=null?`<span class="tab" style="cursor:default">Best score: ${best}/${qs.length}</span>`:''}</div>`;
+  if(quizSubmitted){
+    const score=qs.reduce((s,q,k)=>s+(quizAnswers[k]===q.a?1:0),0); const pc=Math.round(score/qs.length*100);
+    html+=`<div class="card scoreCard"><div class="scoreBig">${score} / ${qs.length}</div>
+      <div style="font-size:16px;font-weight:600;margin:8px 0;color:var(--ink2)">${pc>=80?'Strong — call-ready on this material.':pc>=50?'Solid — review the items marked below.':'Revisit the path, then retake.'}</div>
+      <div class="ctaRow" style="justify-content:center"><button class="btn primary" onclick="resetQuiz()">Retake</button>
+      <button class="btn" onclick="go('${quizVendor}')">Back to the path</button></div></div>`;
+  }
+  html+=qs.map((q,k)=>{const sel=quizAnswers[k];
+    return `<div class="quizQ"><div class="qn">Question ${k+1} of ${qs.length}</div><h4>${q.q}</h4>
+      ${q.o.map((o,oi)=>{let cls='opt';if(quizSubmitted){cls+=' lock';if(oi===q.a)cls+=' correct';else if(sel===oi)cls+=' wrong';}else if(sel===oi)cls+=' sel';
+        return `<div class="${cls}" onclick="pickAns(${k},${oi})"><span class="ix">${'ABCD'[oi]}</span> ${o}</div>`;}).join('')}
+      ${quizSubmitted?`<div class="expl"><b>Why:</b> ${q.e}</div>`:''}</div>`;}).join('');
+  if(!quizSubmitted){const answered=Object.keys(quizAnswers).length;
+    html+=`<div class="ctaRow"><button class="btn primary" ${answered<qs.length?'disabled':''} onclick="submitQuiz()">Submit answers (${answered}/${qs.length})</button>
+      <button class="btn ghost" onclick="resetQuiz()">Clear</button></div>`;}
+  body.innerHTML=html;
+}
+function setQuizVendor(v){quizVendor=v;quizAnswers={};quizSubmitted=false;renderQuiz();}
+function pickAns(k,oi){if(quizSubmitted)return;quizAnswers[k]=oi;renderQuiz();}
+function resetQuiz(){quizAnswers={};quizSubmitted=false;renderQuiz();}
+function submitQuiz(){const qs=QUIZ[quizVendor];if(Object.keys(quizAnswers).length<qs.length)return;
+  quizSubmitted=true;const score=qs.reduce((s,q,k)=>s+(quizAnswers[k]===q.a?1:0),0);
+  if(state.quizBest[quizVendor]==null||score>state.quizBest[quizVendor]){state.quizBest[quizVendor]=score;save();}
+  toast(`Score: ${score} of ${qs.length}`);renderQuiz();window.scrollTo({top:0,behavior:'smooth'});}
+function renderFlash(){
+  const body=document.getElementById('testBody'); const g=GLOSSARY[fcIndex];
+  const vlabel=g[1]==='SP'?'SailPoint':g[1]==='CA'?'CyberArk':'Both vendors';
+  body.innerHTML=`<div class="fcWrap">
+    <div class="hint" style="text-align:center;margin-bottom:12px">Card ${fcIndex+1} of ${GLOSSARY.length} · select the card to reveal the definition</div>
+    <div class="flash ${fcFlipped?'flip':''}" onclick="flipCard()"><div class="flashInner">
+      <div class="ff front"><div class="lbl">${vlabel} · term</div><div class="term2">${g[0]}</div><div class="hint" style="margin-top:14px">Select to reveal</div></div>
+      <div class="ff back"><div class="lbl">Definition</div><div class="def">${g[2]}</div></div></div></div>
+    <div class="fcNav"><button class="btn" onclick="fcPrev()">Previous</button>
+      <button class="btn ghost" onclick="fcShuffle()">Shuffle</button>
+      <button class="btn primary" onclick="fcNext()">Next</button></div></div>`;
+}
+function flipCard(){fcFlipped=!fcFlipped;renderFlash();}
+function fcNext(){fcIndex=(fcIndex+1)%GLOSSARY.length;fcFlipped=false;renderFlash();}
+function fcPrev(){fcIndex=(fcIndex-1+GLOSSARY.length)%GLOSSARY.length;fcFlipped=false;renderFlash();}
+function fcShuffle(){fcIndex=Math.floor(Math.random()*GLOSSARY.length);fcFlipped=false;renderFlash();}
+
+/* ============================================================ PLAYBOOK / GLOSSARY / RESOURCES ============================================================ */
+function renderPlaybook(){
+  const qa=(arr,cls)=>arr.map(x=>`<div class="qa ${cls}"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
+  const tbl=arr=>`<table><thead><tr><th>Competitor</th><th>How to position</th></tr></thead><tbody>${arr.map(r=>`<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('playbook').innerHTML=`
+    <div class="two">
+      <div class="card"><div class="block"><h3><span class="dotv sp"></span> SailPoint discovery questions</h3>${qa(PLAYBOOK.discovery_sp,'')}</div></div>
+      <div class="card"><div class="block"><h3><span class="dotv ca"></span> CyberArk discovery questions</h3>${qa(PLAYBOOK.discovery_ca,'ca')}</div></div></div>
+    <div class="card" style="margin-top:18px"><div class="block"><h3>Handling common objections</h3>${qa(PLAYBOOK.objections,'')}</div></div>
+    <div class="two" style="margin-top:18px">
+      <div class="card"><div class="block"><h3>SailPoint competitive positioning</h3>${tbl(PLAYBOOK.competitive_sp)}</div></div>
+      <div class="card"><div class="block"><h3>CyberArk competitive positioning</h3>${tbl(PLAYBOOK.competitive_ca)}</div></div></div>
+    <div class="card" style="margin-top:18px"><div class="block"><h3>The 30-second platform statement</h3>
+      <ul class="clean">
+        <li><b>SailPoint:</b> "We ensure the right people have the right access to the right resources — and can prove it to auditors — across every application, cloud and identity, with AI accelerating the work."</li>
+        <li><b>CyberArk:</b> "We secure the most dangerous accounts in the environment — the admin, service and machine credentials attackers target — by vaulting, rotating, isolating and recording every privileged action."</li>
+        <li><b>Together:</b> "SailPoint governs who should have access; CyberArk secures the powerful access itself. Layered, they cover the full identity attack surface."</li>
+      </ul></div></div>`;
+}
+function renderGlossary(){
+  const badge=v=>v==='SP'?'<span class="v" style="background:rgba(58,79,196,.12);color:var(--sp)">SailPoint</span>':v==='CA'?'<span class="v" style="background:rgba(14,138,134,.13);color:var(--ca)">CyberArk</span>':'<span class="v" style="background:rgba(169,119,42,.13);color:var(--amber)">Both</span>';
+  document.getElementById('glossary').innerHTML=`
+    <div class="search" style="margin-bottom:18px"><svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input id="gsearch" placeholder="Search terms (e.g. PAM, certification, JIT)" oninput="filterGloss(this.value)"/></div>
+    <div class="gloss" id="glossGrid">${GLOSSARY.map(g=>`<div class="term" data-k="${(g[0]+' '+g[2]).toLowerCase()}"><b>${g[0]}</b>${badge(g[1])}<p>${g[2]}</p></div>`).join('')}</div>`;
+}
+function filterGloss(q){q=q.toLowerCase();document.querySelectorAll('#glossGrid .term').forEach(t=>{t.style.display=t.dataset.k.includes(q)?'':'none'})}
+function renderResources(){
+  const link=(t,u,d)=>`<div class="item"><div style="flex:1"><label style="cursor:default"><a href="${u}" target="_blank" rel="noopener">${t}</a><div class="desc">${d}</div></label></div></div>`;
+  document.getElementById('resources').innerHTML=`
+    <div class="two">
+      <div class="card"><h3><span class="dotv sp"></span> SailPoint — official</h3>
+        ${link('Identity University','https://university.sailpoint.com/','Course catalog, training paths, certifications.')}
+        ${link('All courses catalog','https://university.sailpoint.com/page/all-courses','Browse every on-demand and instructor-led course.')}
+        ${link('Professional Certifications & Credentials','https://university.sailpoint.com/page/professional-certifications-and-knowledge-credentials','The official certification program overview.')}
+        ${link('Partner Sales Accreditation','https://university.sailpoint.com/path/sailpoint-partner-sales-accreditation','The fastest presales-aligned badge.')}
+        ${link('Partner Accreditation Program','https://university.sailpoint.com/page/sailpoint-accredited-partner-training','Partner enablement and field readiness.')}
+        ${link('Product overview','https://www.sailpoint.com/products','ISC, IdentityIQ and the extended portfolio.')}
+        ${link('Documentation','https://documentation.sailpoint.com/','Technical documentation and connectors.')}
+        ${link('Developer community','https://developer.sailpoint.com/','APIs, SDKs, transforms and event triggers.')}
+        ${link('Compass community','https://community.sailpoint.com/','Peer community and certification discussions.')}
+        ${link('SailPoint on YouTube','https://www.youtube.com/@SailPoint','Demos, explainers and product walkthroughs.')}
+      </div>
+      <div class="card"><h3><span class="dotv ca"></span> CyberArk — official</h3>
+        ${link('CyberArk University / Training','https://www.cyberark.com/services-support/training/','Instructor-led and virtual training with labs.')}
+        ${link('Training catalog','https://training.cyberark.com/catalog','Full course offerings, including presales enablement.')}
+        ${link('Certification program','https://www.cyberark.com/services-support/certification/','Trustee, Defender, Sentry and Guardian.')}
+        ${link('Exam registration (Pearson VUE)','https://www.pearsonvue.com/us/en/cyberark.html','Schedule exams — in-person as of Nov 2025.')}
+        ${link('Partner Network','https://www.cyberark.com/partners/partner-network/','CSP / CPE / CDE partner enablement tracks.')}
+        ${link('Products','https://www.cyberark.com/products/','PAM, EPM, Secrets, Workforce Identity and more.')}
+        ${link('Technical documentation','https://docs.cyberark.com/','Architecture and implementation references.')}
+        ${link('CyberArk Marketplace','https://www.cyberark.com/marketplace/','Pre-built integrations and plugins.')}
+        ${link('Blog & CyberArk Labs','https://www.cyberark.com/resources/blog','Threat research and product insight.')}
+        ${link('CyberArk on YouTube','https://www.youtube.com/@CyberArk','Demos, explainers and product walkthroughs.')}
+      </div></div>
+    <div class="card" style="margin-top:18px"><h3>Independent & analyst sources</h3>
+      ${link('Gartner Peer Insights — IGA','https://www.gartner.com/reviews/market/identity-governance-administration','Buyer reviews and market context for SailPoint\'s category.')}
+      ${link('Gartner Peer Insights — PAM','https://www.gartner.com/reviews/market/privileged-access-management','Buyer reviews and market context for CyberArk\'s category.')}
+      ${link('KuppingerCole Research','https://www.kuppingercole.com/','Leadership Compass reports on IGA and PAM.')}
+    </div>
+    <div class="card" style="margin-top:18px"><h3>How to use this hub</h3>
+      <ul class="clean">
+        <li>Work each vendor Level 1 → 2 → 3; mark items complete — progress saves automatically in this browser.</li>
+        <li>After Levels 1–2, use <b>Test Yourself</b> to confirm retention (quiz and flashcards).</li>
+        <li>Use the notes field under each module to capture your own talk-track one-liners.</li>
+        <li>Before a call, open the <b>Presales Playbook</b> for discovery questions, objection handling and the 30-second statement.</li>
+        <li>Use <b>Export</b> to back up your progress and notes as a JSON file.</li>
+      </ul></div>`;
+}
+
+/* ============================================================ NAV / INTERACTION ============================================================ */
+const TITLES={
+  dashboard:['Dashboard','','A structured path to leading SailPoint & CyberArk opportunities.'],
+  sailpoint:['SailPoint','SailPoint enablement path','Three levels — Foundation, Technical Presales, Solution Architect.'],
+  cyberark:['CyberArk','CyberArk enablement path','Three levels — Foundation, Technical Presales, Solution Architect.'],
+  test:['Test Yourself','Assess your knowledge','Knowledge quizzes and flashcards to confirm retention.'],
+  playbook:['Presales Playbook','Call companion','Discovery questions, objection handling and competitive positioning.'],
+  glossary:['Glossary','Key terminology','Speak the language with precision on every call.'],
+  resources:['Resources','Source library','Official portals, community, analyst and video — curated.'],
+};
+function go(view){
+  document.querySelectorAll('.view').forEach(s=>s.classList.add('hide'));
+  const el=document.getElementById(view);el.classList.remove('hide');
+  el.style.animation='none';void el.offsetWidth;el.style.animation='';
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  document.getElementById('vKicker').textContent=TITLES[view][0];
+  document.getElementById('vTitle').textContent=view==='dashboard'?greet():TITLES[view][1];
+  document.getElementById('vSub').textContent=TITLES[view][2];
+  if(view==='dashboard')renderDashboard(); if(view==='test')renderTest();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggle(id,v,e){
+  if(e)e.stopPropagation();
+  const wasDone=state.done[id];state.done[id]=!wasDone;save();
+  const mod=DATA[v].modules.find(m=>m.items.some(i=>i.id===id));
+  const modDone=mod&&mod.items.every(i=>state.done[i.id]);
+  renderPath(v);refreshSide();
+  if(!wasDone){
+    if(pct(v)===100)toast('Path complete.');
+    else if(modDone)toast('Module complete.');
+    else toast('Marked complete.');
+  }
+}
+function toggleMod(id){state['open_'+id]=!state['open_'+id];save();document.querySelector(`[data-mod="${id}"]`)?.classList.toggle('open')}
+function setNote(id,val){state.notes[id]=val;save()}
+function refreshSide(){const o=overallPct();document.getElementById('sideBar').style.width=o+'%';
+  document.getElementById('sideTxt').textContent=o===0?'Not started.':o+'% complete'+(o>=100?' — fully ramped.':'.');}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.view)});
+document.getElementById('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';save();
+  document.documentElement.setAttribute('data-theme',state.theme);
+  document.getElementById('themeBtn').textContent=state.theme==='dark'?'Switch to light mode':'Switch to dark mode';});
+document.getElementById('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='presales-hub-progress.json';a.click();toast('Progress exported.');});
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('Reset all progress, notes and quiz scores? This cannot be undone.')){
+  const keep={theme:state.theme,name:state.name};state={done:{},notes:{},quizBest:{},...keep};save();renderAll();go('dashboard');toast('Progress reset.');}});
+let toastT;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1900)}
+
+function maybeWelcome(){if(state.name)return;const m=document.createElement('div');m.className='modal';
+  m.innerHTML=`<div class="box"><div class="ic">IS</div><h2>Identity Security Presales Hub</h2>
+    <p>A structured enablement path across SailPoint and CyberArk — three levels each, with knowledge checks — to support leading calls and solutioning deals.</p>
+    <input id="nameInput" placeholder="Your first name (optional)" maxlength="24" autocomplete="off"/>
+    <button class="btn primary" style="width:100%;padding:12px" id="startBtn">Get started</button></div>`;
+  document.body.appendChild(m);const inp=m.querySelector('#nameInput');setTimeout(()=>inp.focus(),60);
+  const done=()=>{state.name=inp.value.trim();save();m.remove();go('dashboard');};
+  m.querySelector('#startBtn').onclick=done;inp.addEventListener('keydown',e=>{if(e.key==='Enter')done()});}
+
+function renderAll(){renderDashboard();renderPath('sailpoint');renderPath('cyberark');renderPlaybook();renderGlossary();renderResources();refreshSide();
+  document.getElementById('themeBtn').textContent=state.theme==='dark'?'Switch to light mode':'Switch to dark mode';}
+renderAll();go('dashboard');maybeWelcome();
+</script>
+</body>
+</html>
